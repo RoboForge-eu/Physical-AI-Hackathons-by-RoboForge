@@ -1,4 +1,4 @@
-# Physical AI Hackathon Karlsruhe · 28 Nov 2026
+# Physical AI Hackathons by RoboForge
 
 **Software: Physical AI Harness by RoboForge (powered by BabyROS & LeRobot).**  
 One app guides you through the whole day: **connect & verify → pre-built skills & VLA → agentic orchestrator → build your own nodes/UI → share → present**.  
