@@ -4,10 +4,12 @@ Flow: request a work session (a person on site approves in the app) -> the VLA m
 retry once on failure, otherwise stop with a reason -> end the session (the arm puts itself down).
 
 Run: app, section "4 · Orchestrator" -> "Start orchestrator.py". Output (print) appears there in the log.
+Or in a terminal / by your coding agent:  ../../roboter lauf orchestrator.py   (Windows: ../../roboter.cmd lauf orchestrator.py)
+The connection to the robot is BabyROS (Zenoh): every harness skill is a BabyROS service, cameras and joints are topics.
 Skill names and result keys are German (e.g. "haelt_etwas" = "is holding something"); see skills.liste.
 """
 import time
-from ros_client import RosClient, RosError
+from rf_babyros import RosClient, RosError      # BabyROS connection to the harness (lives in the program folder)
 
 ARM = "follower"                 # arm key (see arme.liste)
 MODEL = None                     # name of a finished model; None = take the newest

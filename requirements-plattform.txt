@@ -6,3 +6,5 @@ numpy>=1.26
 psutil>=5.9
 pillow>=10
 scipy>=1.11
+# BabyROS (Zenoh): connection between harness, team programs, nodes and coding agents
+babyros>=0.1.10

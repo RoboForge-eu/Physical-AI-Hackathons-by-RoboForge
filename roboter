@@ -1,0 +1,7 @@
+#!/bin/sh
+# Roboter fuer Coding-Agents und Terminal (macOS, Linux, Git-Bash). Hilfe: ./roboter hilfe
+DIR="$(cd "$(dirname "$0")" && pwd)"
+if [ -x "$DIR/.venv/Scripts/python.exe" ]; then PY="$DIR/.venv/Scripts/python.exe"
+elif [ -x "$DIR/.venv/bin/python" ]; then PY="$DIR/.venv/bin/python"
+else PY="$(command -v python3 || command -v python)"; fi
+exec "$PY" "$DIR/roboter.py" "$@"

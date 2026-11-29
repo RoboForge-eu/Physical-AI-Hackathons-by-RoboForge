@@ -5,6 +5,7 @@ __pycache__/
 *.pyc
 plattform_daten/
 stationspakete/
+roboter_bilder/
 ki_daten/
 calibration/
 config.json

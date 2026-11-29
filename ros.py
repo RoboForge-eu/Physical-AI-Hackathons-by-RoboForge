@@ -310,6 +310,12 @@ class Lab:
         self.relayout(sw)
         self.cams.start()
         self.start_kern_api()
+        self.babyros = None
+        try:                                   # BabyROS (Zenoh): Dienste und Themen fuer Teams und Coding-Agents
+            import rf_babyros
+            self.babyros = rf_babyros.harness_starten(self.skills(), self, log=lambda m: print(m))
+        except Exception as exc:
+            print(f"BabyROS aus: {exc}")
         try:                                   # Weboberflaeche (Physical AI Harness): Fenster-Spiegel, Rueckfragen
             import webstation
             webstation.installieren(self)
@@ -1400,6 +1406,8 @@ class Lab:
         if self.streamer is not None:
             self.streamer.stop()
         self.cams.stop()
+        if getattr(self, "babyros", None) is not None:
+            self.babyros.beenden()
         if self.remote and self.remote[1]:
             self.remote[1]()
 

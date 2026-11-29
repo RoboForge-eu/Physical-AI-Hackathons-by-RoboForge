@@ -5,6 +5,7 @@ Read `AGENTS.md` first, or let your coding agent read it.
 
 - `orchestrator.py`: your flow
 - `skills/`: your code skills
+- `knoten/`: your own BabyROS nodes (run with `../../roboter lauf knoten/<file>.py`)
 - `plaene/`: your recording plans (training plans for a VLA)
 - `ui/index.html`: your interface
 - `vorstellung.md`: text for the final presentation

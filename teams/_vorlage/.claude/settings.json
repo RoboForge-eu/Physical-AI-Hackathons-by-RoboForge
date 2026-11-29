@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(../../roboter zustand*)",
+      "Bash(../../roboter skills*)",
+      "Bash(../../roboter bild*)",
+      "Bash(../../roboter gelenke*)",
+      "Bash(../../roboter themen*)",
+      "Bash(../../roboter hoeren*)",
+      "Bash(../../roboter stop*)",
+      "Bash(../../roboter.cmd zustand*)",
+      "Bash(../../roboter.cmd skills*)",
+      "Bash(../../roboter.cmd bild*)",
+      "Bash(../../roboter.cmd gelenke*)",
+      "Bash(../../roboter.cmd themen*)",
+      "Bash(../../roboter.cmd hoeren*)",
+      "Bash(../../roboter.cmd stop*)",
+      "Read(../../roboter_bilder/**)",
+      "Read(roboter_bilder/**)"
+    ]
+  }
+}

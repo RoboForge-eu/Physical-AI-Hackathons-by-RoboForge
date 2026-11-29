@@ -14,11 +14,30 @@ shows English or German (profile → language; default per installation in `conf
 | Harness (arm, cameras, safety) | `ros.py`, `webstation.py`, `cameras.py`, `oak.py` | **CORE** |
 | AI (recording, training) | `ki/`, `aufnahme/` | **CORE** |
 | Harness skills | `ki/ros_skills.py` | list: skill `skills.liste` |
+| BabyROS bridge | `rf_babyros.py` | **CORE** – skills as BabyROS services, joints/cameras as topics (Zenoh, 127.0.0.1:7447) |
+| Robot tool for agents | `roboter.py` (`./roboter`, `roboter.cmd`) | **CORE** – use the robot directly from the terminal |
 | Team work | `teams/<team>/` | **build here**, see `teams/_vorlage/AGENTS.md` |
 | Example training plan | `plaene/elektrodose.json` | template for your own plans in `teams/<team>/plaene/` |
 
 Teams only extend orchestrator, code skills, interface and training plans in `teams/<team>/`. Do not rebuild the
 core; it is marked `KERN-DATEI` (core file).
+
+## Use the robot directly
+
+You (the coding agent) control the robot from your terminal, no MCP needed:
+
+```
+./roboter hilfe                     # all commands      (Windows: roboter.cmd hilfe)
+./roboter zustand                   # arms, work session, cameras
+./roboter bild follower turm        # saves a camera image and prints the path - look at it
+./roboter call arme.liste           # any skill: ./roboter call <skill> name=value ...
+./roboter themen                    # BabyROS topics and services
+```
+
+Architecture: the harness is a BabyROS node. Services `roboforge/skill` and `roboforge/dienst/<skill>`, topics
+`roboforge/zustand`, `roboforge/arm/<arm>/gelenke`, `roboforge/arm/<arm>/kamera/<kamera>`, `roboforge/platz/<nr>/kamera`.
+Python: `from rf_babyros import RosClient`. Details: `teams/_vorlage/AGENTS.md`. The web app itself talks to the
+harness over the local interface `kern_api.py` (it is the person on site); BabyROS calls count as "agent".
 
 ## Setting up the arms (find arms)
 
